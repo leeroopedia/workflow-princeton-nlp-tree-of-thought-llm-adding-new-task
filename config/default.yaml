@@ -1,0 +1,27 @@
+# Default configuration for Tree of Thoughts experiments
+#
+# Override any parameter via CLI: python scripts/run_experiment.py --task sorting --backend gpt-4o
+
+# LLM settings
+backend: "gpt-4o"
+temperature: 0.7
+max_tokens: 1000
+
+# Task settings
+task: "sorting"
+task_start_index: 0
+task_end_index: 10
+
+# Search method
+method_generate: "propose"    # "sample" or "propose"
+method_evaluate: "value"      # "value" or "vote"
+method_select: "greedy"       # "greedy" or "sample"
+
+# Sampling parameters
+n_generate_sample: 1
+n_evaluate_sample: 3
+n_select_sample: 5
+
+# Baseline mode
+naive_run: false
+prompt_sample: "standard"     # "standard" or "cot" (used for naive_run or sample generation)
